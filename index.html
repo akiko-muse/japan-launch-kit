@@ -5,166 +5,251 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japan Launch Kit — Your next market: Japan</title>
 <meta name="description" content="Japan Launch Kit turns an overseas Web3 project's existing website into Japanese launch materials: localized landing page copy, a brand-applied HTML sample, 7 X posts, 10 Japanese FAQs, and an English review summary. Launch price $199, one-time.">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+  :root{
+    --ink:#0b1220; --ink-2:#101a30; --paper:#fbfcfe; --text:#141a26;
+    --muted:#5b6577; --line:#dfe6f2; --accent:#2f6bff; --accent-2:#19b8d6;
+    --sun:#e5484d; --hero-sub:#a9bce0;
+  }
   *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:#111;line-height:1.6}
-  a{color:#0b4fd8}
-  .hero{background:#0b1220;color:#fff;padding:72px 24px 64px;text-align:center}
-  .hero .brand{letter-spacing:.18em;font-size:.85rem;font-weight:700;margin:0;color:#9fb4d8}
-  .hero h1{font-size:2.6rem;line-height:1.15;margin:.35em 0}
-  .hero p.lead{max-width:640px;margin:0 auto;font-size:1.08rem;color:#dbe4f3}
-  .price{font-size:1.35rem;font-weight:700;margin:28px 0 4px}
-  .price-note{color:#9fb4d8;font-size:.95rem;margin:0}
-  .cta{display:inline-block;background:#fff;color:#0b1220;padding:14px 32px;border-radius:999px;
-       font-weight:700;text-decoration:none;margin:20px 6px 0}
-  .cta.secondary{background:transparent;color:#fff;border:2px solid #fff}
-  main{max-width:760px;margin:0 auto;padding:24px 24px 8px}
-  h2{margin:2em 0 .6em;font-size:1.5rem;line-height:1.3}
-  h3{margin:1.4em 0 .4em;font-size:1.1rem}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:var(--text);
+       background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  ::selection{background:#c9dbff}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+        radial-gradient(900px 480px at 85% -10%,rgba(47,107,255,.35),transparent 60%),
+        radial-gradient(700px 420px at 8% 110%,rgba(25,184,214,.22),transparent 60%),
+        linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);
+        color:#fff;padding:96px 24px 88px;text-align:center}
+  #particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+  .hero .brand{letter-spacing:.32em;font-size:.8rem;font-weight:700;margin:0;color:var(--hero-sub)}
+  .hero .brand .dot{color:var(--sun)}
+  .hero h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.12;margin:.4em 0 .45em;
+           font-weight:800;letter-spacing:-.01em}
+  .hero h1 .grad{background:linear-gradient(92deg,#7fb0ff,#4fe0e8);
+                  -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{max-width:660px;margin:0 auto;font-size:1.1rem;color:#dbe4f3}
+  .price{font-size:1.5rem;font-weight:800;margin:34px 0 2px}
+  .price-note{color:var(--hero-sub);font-size:.95rem;margin:0}
+  .cta-row{margin-top:26px}
+  .cta{display:inline-block;background:#fff;color:var(--ink);padding:15px 34px;border-radius:999px;
+       font-weight:700;text-decoration:none;margin:6px;transition:transform .18s ease,box-shadow .18s ease}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(47,107,255,.35)}
+  .cta.secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75)}
+  .cta.secondary:hover{border-color:#fff;box-shadow:0 10px 28px rgba(255,255,255,.12)}
+
+  /* reveal states only apply when JS runs */
+  .js .reveal{opacity:0}
+  .js.no-motion .reveal{opacity:1}
+
+  /* ---------- main ---------- */
+  main{max-width:820px;margin:0 auto;padding:28px 24px 8px}
+  section.block{margin:56px 0}
+  h2{margin:0 0 .6em;font-size:1.65rem;line-height:1.3;letter-spacing:-.01em}
+  h2 .kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.24em;
+             color:var(--accent);text-transform:uppercase;margin-bottom:.5em}
   ul,ol{padding-left:1.3em}
   li{margin:.55em 0}
-  .card{border:1px solid #d9e0ec;border-radius:14px;padding:20px 22px;margin:18px 0;background:#f8fafd}
-  .card .amount{font-size:2rem;font-weight:800;margin:.1em 0}
-  .steps li{margin:.8em 0}
-  .faq dt{font-weight:700;margin:1.2em 0 .2em}
-  .faq dd{margin:0;color:#333}
-  .note{color:#666;font-size:.9em}
-  .final{background:#0b1220;color:#fff;border-radius:14px;padding:32px 24px;text-align:center;margin:36px 0}
-  .final h2{margin-top:0}
-  footer{max-width:760px;margin:0 auto;padding:16px 24px 48px;color:#666;font-size:.9em;
-         border-top:1px solid #e3e8f0}
-  footer nav a{margin-right:16px}
-  @media (max-width:560px){
-    .hero{padding:52px 18px 48px}
-    .hero h1{font-size:2rem}
-    .cta{display:block;margin:14px auto 0;max-width:340px}
+  .note{color:var(--muted);font-size:.92em}
+
+  .deliverables{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px}
+  .deliverables li{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;
+                   padding:20px 22px;box-shadow:0 2px 10px rgba(11,18,32,.04);
+                   transition:transform .18s ease,box-shadow .18s ease}
+  .deliverables li:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,18,32,.09)}
+  .deliverables li.wide{grid-column:1/-1}
+  .deliverables .num{display:inline-flex;align-items:center;justify-content:center;
+                     width:26px;height:26px;border-radius:50%;margin-bottom:10px;
+                     background:linear-gradient(135deg,var(--accent),var(--accent-2));
+                     color:#fff;font-size:.82rem;font-weight:800}
+
+  .steps{list-style:none;padding:0;counter-reset:step;margin:22px 0 6px}
+  .steps li{counter-increment:step;position:relative;margin:0 0 14px;padding:18px 22px 18px 68px;
+            background:#fff;border:1px solid var(--line);border-radius:16px;
+            box-shadow:0 2px 10px rgba(11,18,32,.04)}
+  .steps li::before{content:counter(step);position:absolute;left:20px;top:18px;
+                    width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+                    justify-content:center;font-weight:800;color:#fff;
+                    background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+
+  .card{border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin:22px 0;
+        background:linear-gradient(180deg,#fff,#f4f8ff);box-shadow:0 14px 36px rgba(11,18,32,.07)}
+  .card .amount{font-size:2.6rem;font-weight:800;margin:.05em 0 .2em;letter-spacing:-.02em}
+  .card .amount span{font-size:1rem;font-weight:600;color:var(--muted)}
+
+  .faq dt{font-weight:700;margin:1.3em 0 .2em}
+  .faq dd{margin:0;color:#2c3547}
+
+  .final{position:relative;overflow:hidden;background:
+         radial-gradient(600px 300px at 90% -20%,rgba(47,107,255,.4),transparent 60%),
+         linear-gradient(160deg,var(--ink),var(--ink-2));
+         color:#fff;border-radius:20px;padding:44px 28px;text-align:center;margin:56px 0 40px}
+  .final h2{margin-top:0;color:#fff}
+  .final p{color:#dbe4f3}
+
+  footer{max-width:820px;margin:0 auto;padding:20px 24px 52px;color:var(--muted);font-size:.9em;
+         border-top:1px solid var(--line)}
+  footer nav a{margin-right:18px}
+
+  @media (max-width:640px){
+    .hero{padding:64px 18px 60px}
+    .cta{display:block;margin:12px auto;max-width:360px}
+    .deliverables{grid-template-columns:1fr}
     main,footer{padding-left:18px;padding-right:18px}
+    .steps li{padding-left:62px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .cta,.deliverables li{transition:none}
+    .cta:hover,.deliverables li:hover{transform:none}
   }
 </style>
 </head>
 <body>
 
 <section class="hero">
-  <p class="brand">JAPAN LAUNCH KIT</p>
-  <h1>Your next market: Japan.</h1>
-  <p class="lead">Turn your existing Web3 website into a Japanese launch kit —
-  localized landing page copy, social posts, FAQs, and community onboarding copy,
-  written for Japan, not machine-translated.</p>
-  <p class="price">Launch price: $199</p>
-  <p class="price-note">One-time payment. No subscription.</p>
-  <a class="cta" href="mailto:akiko@muse.ai?subject=Japan%20Launch%20Kit%20order&amp;body=Project%20name%3A%0AWebsite%20URL%3A%0AWhat%20you%20want%20to%20launch%20in%20Japan%3A%0A">Order by email</a>
-  <a class="cta secondary" href="sample.html">See the sample</a>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="brand reveal">JAPAN LAUNCH KIT<span class="dot">.</span></p>
+    <h1 class="reveal">Your next market: <span class="grad">Japan.</span></h1>
+    <p class="lead reveal">Turn your existing Web3 website into a Japanese launch kit —
+    localized landing page copy, social posts, FAQs, and community onboarding copy,
+    written for Japan, not machine-translated.</p>
+    <p class="price reveal">Launch price: $<span id="price-count">199</span></p>
+    <p class="price-note reveal">One-time payment. No subscription.</p>
+    <div class="cta-row reveal">
+      <a class="cta" href="mailto:akiko@muse.ai?subject=Japan%20Launch%20Kit%20order&amp;body=Project%20name%3A%0AWebsite%20URL%3A%0AWhat%20you%20want%20to%20launch%20in%20Japan%3A%0A">Order by email</a>
+      <a class="cta secondary" href="sample.html">See the sample</a>
+    </div>
+  </div>
 </section>
 
 <main>
-  <h2>Who this is for</h2>
-  <p>Japan Launch Kit is a fixed-scope content production service for
-  <strong>overseas Web3 projects</strong> that want Japanese-language launch
-  materials based on their own official website. You send us your URL; we
-  produce the Japanese copy and a brand-applied sample page your team can
-  review in English before anything goes live.</p>
-  <p class="note">This is a marketing-materials production service for project
-  teams. It is not a financial product or service, it does not offer or solicit
-  any investment, and it is not directed at Japanese residents as customers of
-  your project. Whether and how you operate in Japan remains your project's
-  responsibility.</p>
+  <section class="block reveal">
+    <h2>Who this is for</h2>
+    <p>Japan Launch Kit is a fixed-scope content production service for
+    <strong>overseas Web3 projects</strong> that want Japanese-language launch
+    materials based on their own official website. You send us your URL; we
+    produce the Japanese copy and a brand-applied sample page your team can
+    review in English before anything goes live.</p>
+    <p class="note">This is a marketing-materials production service for project
+    teams. It is not a financial product or service, it does not offer or solicit
+    any investment, and it is not directed at Japanese residents as customers of
+    your project. Whether and how you operate in Japan remains your project's
+    responsibility.</p>
+  </section>
 
-  <h2>One URL in. A launch kit out.</h2>
-  <p>Every kit contains exactly these five deliverables:</p>
-  <ul>
-    <li><strong>Japanese landing page copy</strong> — headline, sub-headline,
-      3 feature points, and a call to action, written for a Japanese audience.</li>
-    <li><strong>Brand-applied HTML sample page</strong> — your logo and colors
-      applied to a ready-to-preview page, so you can see the Japanese copy in
-      your own brand.</li>
-    <li><strong>7 X posts for launch week</strong> — written by purpose:
-      announcement, feature highlights, developer/user onboarding, FAQ teaser,
-      community welcome, and recap.</li>
-    <li><strong>10 Japanese FAQs with sources</strong> — answers are taken only
-      from your official site. Anything your site does not state is marked
-      “to be confirmed” (要確認), never invented.</li>
-    <li><strong>English review summary</strong> — a plain-English summary of
-      what the Japanese copy says, so your team can check it without reading
-      Japanese.</li>
-  </ul>
-
-  <h2>See it before you buy</h2>
-  <p>We built a sample kit for Base, the Ethereum L2, from its official site.
-  The free preview shows the Japanese landing page hero, 3 Japan-specific
-  improvement points, and one sample X post — the same format your kit will
-  follow.</p>
-  <p><a href="sample.html">View the Base sample preview →</a></p>
-  <p class="note">The sample is an illustration produced by Japan Launch Kit.
-  It is not an official page of Base, and Base has not endorsed this service.</p>
-
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><strong>Email us your URL.</strong> Use the order button above and tell
-      us your project name and official website. We reply with payment
-      instructions and confirm the scope.</li>
-    <li><strong>We read your official site.</strong> Facts, brand colors, and
-      logo come from your site only. Anything not stated there is flagged
-      “to be confirmed” rather than filled in.</li>
-    <li><strong>We produce your kit.</strong> Japanese LP copy, brand-applied
-      HTML sample, 7 X posts, 10 sourced FAQs, and the English review summary.</li>
-    <li><strong>Delivery by email.</strong> Your kit is delivered digitally
-      (HTML and text files) within 3 business days after payment is confirmed
-      and we have your URL and any brand assets you want applied.</li>
-  </ol>
-
-  <h2>Price</h2>
-  <div class="card">
-    <p class="amount">$199 <span style="font-size:1rem;font-weight:600">USD, one-time</span></p>
-    <ul>
-      <li>All five deliverables listed above, for one project / one website</li>
-      <li>Digital delivery by email (HTML + text)</li>
-      <li>Fixed scope — no subscription, no hourly billing</li>
-      <li>One round of factual corrections if we misread your official site</li>
+  <section class="block">
+    <h2 class="reveal">One URL in. A launch kit out.</h2>
+    <p class="reveal">Every kit contains exactly these five deliverables:</p>
+    <ul class="deliverables">
+      <li class="reveal"><span class="num">1</span><br><strong>Japanese landing page copy</strong> — headline, sub-headline,
+        3 feature points, and a call to action, written for a Japanese audience.</li>
+      <li class="reveal"><span class="num">2</span><br><strong>Brand-applied HTML sample page</strong> — your logo and colors
+        applied to a ready-to-preview page, so you can see the Japanese copy in
+        your own brand.</li>
+      <li class="reveal"><span class="num">3</span><br><strong>7 X posts for launch week</strong> — written by purpose:
+        announcement, feature highlights, developer/user onboarding, FAQ teaser,
+        community welcome, and recap.</li>
+      <li class="reveal"><span class="num">4</span><br><strong>10 Japanese FAQs with sources</strong> — answers are taken only
+        from your official site. Anything your site does not state is marked
+        “to be confirmed” (要確認), never invented.</li>
+      <li class="reveal wide"><span class="num">5</span><br><strong>English review summary</strong> — a plain-English summary of
+        what the Japanese copy says, so your team can check it without reading
+        Japanese.</li>
     </ul>
-    <p>To order, email <a href="mailto:akiko@muse.ai?subject=Japan%20Launch%20Kit%20order&amp;body=Project%20name%3A%0AWebsite%20URL%3A%0AWhat%20you%20want%20to%20launch%20in%20Japan%3A%0A">akiko@muse.ai</a>
-    with your project name and website URL. We will reply with payment
-    instructions and confirm the delivery schedule before you pay.</p>
-    <p class="note">Custom consulting, ongoing community management, posting on
-    your behalf, and legal or regulatory advice are not included.</p>
-  </div>
+  </section>
 
-  <h2>FAQ</h2>
-  <dl class="faq">
-    <dt>What do you need from us to start?</dt>
-    <dd>Your official website URL, and optionally your logo and brand colors if
-    they are not on the site. That is all — the kit is built from your public
-    materials.</dd>
+  <section class="block reveal">
+    <h2>See it before you buy</h2>
+    <p>We built a sample kit for Base, the Ethereum L2, from its official site.
+    The free preview shows the Japanese landing page hero, 3 Japan-specific
+    improvement points, and one sample X post — the same format your kit will
+    follow.</p>
+    <p><a href="sample.html">View the Base sample preview →</a></p>
+    <p class="note">The sample is an illustration produced by Japan Launch Kit.
+    It is not an official page of Base, and Base has not endorsed this service.</p>
+  </section>
 
-    <dt>How do you avoid making claims our site doesn't make?</dt>
-    <dd>Every fact in the FAQs carries its source on your official site.
-    Anything your site does not state — or states only in an old post — is
-    marked “to be confirmed” (要確認) in the Japanese copy and called out in
-    the English summary, so your team decides before publishing.</dd>
+  <section class="block">
+    <h2 class="reveal">How it works</h2>
+    <ol class="steps">
+      <li class="reveal"><strong>Email us your URL.</strong> Use the order button above and tell
+        us your project name and official website. We reply with payment
+        instructions and confirm the scope.</li>
+      <li class="reveal"><strong>We read your official site.</strong> Facts, brand colors, and
+        logo come from your site only. Anything not stated there is flagged
+        “to be confirmed” rather than filled in.</li>
+      <li class="reveal"><strong>We produce your kit.</strong> Japanese LP copy, brand-applied
+        HTML sample, 7 X posts, 10 sourced FAQs, and the English review summary.</li>
+      <li class="reveal"><strong>Delivery by email.</strong> Your kit is delivered digitally
+        (HTML and text files) within 3 business days after payment is confirmed
+        and we have your URL and any brand assets you want applied.</li>
+    </ol>
+  </section>
 
-    <dt>Can our team review the Japanese if nobody reads it?</dt>
-    <dd>Yes. Each kit includes an English review summary describing what the
-    Japanese copy says, section by section, including every “to be confirmed”
-    item.</dd>
+  <section class="block">
+    <h2 class="reveal">Price</h2>
+    <div class="card reveal">
+      <p class="amount">$199 <span>USD, one-time</span></p>
+      <ul>
+        <li>All five deliverables listed above, for one project / one website</li>
+        <li>Digital delivery by email (HTML + text)</li>
+        <li>Fixed scope — no subscription, no hourly billing</li>
+        <li>One round of factual corrections if we misread your official site</li>
+      </ul>
+      <p>To order, email <a href="mailto:akiko@muse.ai?subject=Japan%20Launch%20Kit%20order&amp;body=Project%20name%3A%0AWebsite%20URL%3A%0AWhat%20you%20want%20to%20launch%20in%20Japan%3A%0A">akiko@muse.ai</a>
+      with your project name and website URL. We will reply with payment
+      instructions and confirm the delivery schedule before you pay.</p>
+      <p class="note">Custom consulting, ongoing community management, posting on
+      your behalf, and legal or regulatory advice are not included.</p>
+    </div>
+  </section>
 
-    <dt>How and when is the kit delivered?</dt>
-    <dd>Digitally, by email, as HTML and text files, within 3 business days
-    after payment is confirmed and we have your URL and brand assets.</dd>
+  <section class="block reveal">
+    <h2>FAQ</h2>
+    <dl class="faq">
+      <dt>What do you need from us to start?</dt>
+      <dd>Your official website URL, and optionally your logo and brand colors if
+      they are not on the site. That is all — the kit is built from your public
+      materials.</dd>
 
-    <dt>What if we change our mind?</dt>
-    <dd>If production has not started, you can cancel for a full refund. After
-    delivery, because the kit is a digital product made for your project,
-    refunds are limited to cases where the kit was not delivered or contains a
-    material error we cannot correct. See the
-    <a href="legal.html">legal notice</a> for details.</dd>
+      <dt>How do you avoid making claims our site doesn't make?</dt>
+      <dd>Every fact in the FAQs carries its source on your official site.
+      Anything your site does not state — or states only in an old post — is
+      marked “to be confirmed” (要確認) in the Japanese copy and called out in
+      the English summary, so your team decides before publishing.</dd>
 
-    <dt>Does the kit include advice on operating in Japan?</dt>
-    <dd>No. Japan Launch Kit produces Japanese-language marketing materials
-    from your official site. It does not provide legal, tax, or regulatory
-    advice, and it does not assess whether your project may be offered in
-    Japan.</dd>
-  </dl>
+      <dt>Can our team review the Japanese if nobody reads it?</dt>
+      <dd>Yes. Each kit includes an English review summary describing what the
+      Japanese copy says, section by section, including every “to be confirmed”
+      item.</dd>
 
-  <section class="final">
+      <dt>How and when is the kit delivered?</dt>
+      <dd>Digitally, by email, as HTML and text files, within 3 business days
+      after payment is confirmed and we have your URL and brand assets.</dd>
+
+      <dt>What if we change our mind?</dt>
+      <dd>If production has not started, you can cancel for a full refund. After
+      delivery, because the kit is a digital product made for your project,
+      refunds are limited to cases where the kit was not delivered or contains a
+      material error we cannot correct. See the
+      <a href="legal.html">legal notice</a> for details.</dd>
+
+      <dt>Does the kit include advice on operating in Japan?</dt>
+      <dd>No. Japan Launch Kit produces Japanese-language marketing materials
+      from your official site. It does not provide legal, tax, or regulatory
+      advice, and it does not assess whether your project may be offered in
+      Japan.</dd>
+    </dl>
+  </section>
+
+  <section class="final reveal">
     <h2>Ready for Japan?</h2>
     <p>Send us your URL and we will reply with payment instructions
     and a delivery schedule.</p>
@@ -183,5 +268,100 @@
   project teams preparing Japanese-language launch materials.</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"
+        integrity="sha512-z4OUqw38qNLpn1libAN9BsoDx6nbNFio5lA6CuTp9NlK83b89hgyCVq+N5FdBJptINztxn1Z3SaKSKUS5UP60Q=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof anime === 'undefined') {
+    document.documentElement.classList.add('no-motion');
+    return;
+  }
+
+  /* hero entrance */
+  anime.timeline({easing:'easeOutCubic'})
+    .add({targets:'.hero .reveal', opacity:[0,1], translateY:[26,0],
+          duration:850, delay:anime.stagger(120)});
+
+  /* gentle price count-up, ends exactly on 199 */
+  var priceEl = document.getElementById('price-count');
+  if (priceEl) {
+    var obj = {v:0};
+    anime({targets:obj, v:199, duration:1100, delay:550, easing:'easeOutCubic',
+           update:function(){ priceEl.textContent = Math.round(obj.v); },
+           complete:function(){ priceEl.textContent = '199'; }});
+  }
+
+  /* scroll reveals */
+  var targets = document.querySelectorAll('main .reveal, .final.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        anime({targets:entry.target, opacity:[0,1], translateY:[24,0],
+               duration:750, easing:'easeOutCubic'});
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    targets.forEach(function(el){ el.style.opacity = '1'; });
+  }
+
+  /* subtle particle field in the hero */
+  var canvas = document.getElementById('particles');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var W, H, dots = [], raf = null, running = true;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    var r = canvas.parentElement.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n = Math.min(70, Math.floor(W * H / 16000));
+    dots = [];
+    for (var i=0;i<n;i++){
+      dots.push({x:Math.random()*W, y:Math.random()*H,
+                 vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22,
+                 r:Math.random()*1.6+.6});
+    }
+  }
+  function frame(){
+    if (!running) return;
+    ctx.clearRect(0,0,W,H);
+    for (var i=0;i<dots.length;i++){
+      var d = dots[i];
+      d.x += d.vx; d.y += d.vy;
+      if (d.x<0||d.x>W) d.vx *= -1;
+      if (d.y<0||d.y>H) d.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(150,185,255,.55)';
+      ctx.fill();
+      for (var j=i+1;j<dots.length;j++){
+        var e = dots[j], dx = d.x-e.x, dy = d.y-e.y, dist = dx*dx+dy*dy;
+        if (dist < 120*120){
+          ctx.beginPath();
+          ctx.moveTo(d.x,d.y); ctx.lineTo(e.x,e.y);
+          ctx.strokeStyle = 'rgba(120,165,255,' + (0.14*(1-dist/14400)) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  resize();
+  frame();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden;
+    if (running) frame(); else if (raf) cancelAnimationFrame(raf);
+  });
+})();
+</script>
 </body>
 </html>
