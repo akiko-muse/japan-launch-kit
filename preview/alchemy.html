@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alchemy — Japan Launch Kit Preview</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0;color:#111;line-height:1.7}
+.hero{background:#0b1220;color:#fff;padding:64px 24px;text-align:center}
+.hero .brand{letter-spacing:.18em;font-size:.85rem;text-transform:uppercase;color:#7dd3fc;font-weight:700}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:.5em auto;max-width:820px;line-height:1.35}
+.hero p{max-width:760px;margin:0 auto 1.4em}
+.cta{display:inline-block;background:#7dd3fc;color:#111;padding:12px 28px;border-radius:999px;font-weight:700;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:24px}
+h2{border-bottom:2px solid #7dd3fc;padding-bottom:6px;margin-top:2em}
+blockquote{background:#f4f6fb;border-left:4px solid #7dd3fc;margin:12px 0;padding:12px 16px;white-space:pre-wrap}
+.confirm{background:#fff8e1;border:1px solid #f0d48a;border-radius:8px;padding:12px 18px}
+.src{color:#555;font-size:.9em;word-break:break-all}
+.note{color:#666;font-size:.85em;text-align:center;padding:16px}
+.unlock{text-align:center;font-weight:700;margin:2em 0}
+</style></head><body>
+<section class="hero"><div class="brand">Alchemy — Japan Preview</div>
+<h1>東京から、オンチェーンを速く読む・書く。</h1><p>Alchemy公式ブログ（2026年9月29日更新）によると、Node RPC、WebSockets、Dedicated Clustersが東京で稼働し、日本からのリクエストでは中央値レイテンシが最大8倍低く、1コールあたり約70ms短縮、p95レイテンシも最大約76%低下すると案内されています。新しいエンドポイントや移行は不要で、最も近いリージョンへ自動ルーティングされる設計です。</p><a class="cta" href="https://www.alchemy.com/blog/alchemy-launches-tokyo-regional-support">公式の東京リージョン発表を見る</a></section>
+<main>
+<h2>特徴</h2><ul><li>東京リージョンのNode RPC／WebSockets／Dedicated Clusters：公式ブログによると、東京ローンチ時の対応チェーンにはBase、BNB、Robinhood Chain、Ethereum、HyperEVM、Arcなどが含まれ、対応ネットワークでない場合は最も近い対応リージョンへルーティングされます。</li><li>1つのAPIキーで100超のチェーンへ：公式ドキュメントでは、100超のブロックチェーンの読み書き、インデックス済みデータのクエリ、スマートウォレット、AI向けツールを1つのAPIキーで扱えると案内されています。Data APIsにはToken、Prices、Transfers、Portfolio、NFT、Webhooksなどが公式料金ページに列挙されています。</li><li>開発者向け料金の入口：公式料金ページによると、Freeプランには月30M CU（Compute Units）、15 requests/second、5 apps・5 webhooksなどが含まれ、Pay as You GoやEnterprise向けの容量・サポートも用意されています（最新条件は要確認）。</li></ul>
+<h2>日本向け改善ポイント</h2><ol><li>東京リージョンの数字（中央値最大8倍・約70ms・p95最大約76%）を、日本の開発者向けLPの冒頭で測定条件・ベンチマーク方法への導線とセットで示すと、ウォレット、決済アプリ、取引系バックエンドの担当者が自社ワークロードに当てはめて判断しやすくなります。「エンドポイント変更不要」という移行の手軽さも同じ画面で明示するのが要点です。</li><li>公式サイトには日本語翻訳ページ（/ja/配下）が既にあります。その翻訳基盤に、東京リージョン発表と「どのチェーンが東京対応か／未対応チェーンはどこへルーティングされるか」の日本語FAQを接続すると、既存の日本語コンテンツから東京の新情報へ迷わず辿れる導線になります。</li><li>CU（Compute Units）、throughput、Dedicated Clustersといった料金・容量の用語は、日本語の用語集と料金試算の読み方を添えると、FreeからPay as You Go／Enterpriseへ進む判断がしやすくなります。日本語サポートの有無や対応時間は公式確認が取れるまで「要確認」と明示します。</li></ol>
+<h2>X告知文（サンプル1本）</h2><blockquote>AlchemyのNode RPCとWebSocketsが東京リージョンで稼働中です。日本からのリクエストは中央値で最大8倍低レイテンシ、エンドポイント変更は不要で自動ルーティング。日本の開発者向けに、対応チェーンと始め方を日本語で整理しました。</blockquote>
+<h2>要確認項目（公式確認が取れるまで断定しません）</h2>
+<div class="confirm"><ul><li>日本法・日本の規制への適合可否（要確認）</li><li>日本居住者・日本法人の利用可否と、製品ごとの対象範囲（要確認）</li><li>日本語サポート・日本語UIの有無と対応範囲（要確認。日本語翻訳ページの存在は確認済み）</li><li>料金・CU単価・支払い方法の最新条件（要確認）</li><li>利回り・上場・エアドロップ・監査：本プレビューでは案内しません（公式確認が取れるまで要確認）</li></ul></div>
+<h2>English summary (for your review)</h2><p>Free preview for Alchemy: a Japanese landing-page hero for developers built around its official Tokyo regional support (Node RPC, WebSockets, and Dedicated Clusters live in Tokyo, up to 8x lower median latency and about 70ms less per call for requests from Japan, automatic routing with no endpoint change), three feature bullets, three Japan-specific improvement points (surfacing the Tokyo latency numbers with benchmark methodology, connecting the existing Japanese translated pages to a Tokyo FAQ, and a Japanese glossary for CU/throughput pricing), and one sample X post, based only on Alchemy's official blog, docs, and pricing pages. Eligibility for Japanese residents, Japanese-language support, current pricing, and any yield/listing/airdrop/audit topics are marked to-be-confirmed, with no investment solicitation.</p>
+<p class="unlock">Unlock the full Japan Launch Kit — $199 one-time.<br>（日本語LP全文・X告知文7本・JP FAQ 10問・ブランド適用見本）</p>
+<h2>出典</h2><ul class="src"><li>公式ブログ（東京リージョン発表、2026-09-29更新）：<a href="https://www.alchemy.com/blog/alchemy-launches-tokyo-regional-support">https://www.alchemy.com/blog/alchemy-launches-tokyo-regional-support</a></li><li>公式ドキュメント：<a href="https://www.alchemy.com/docs">https://www.alchemy.com/docs</a></li><li>公式料金ページ：<a href="https://www.alchemy.com/pricing">https://www.alchemy.com/pricing</a></li><li>公式日本語翻訳ページ例：<a href="https://www.alchemy.com/ja/blog/best-blockchain-infrastructure-for-ai-agents">https://www.alchemy.com/ja/blog/best-blockchain-infrastructure-for-ai-agents</a></li></ul>
+<p class="src">取得日：2026-12-28（公式サイトの公開情報を基に作成。数値・状態は取得時点の公式記載に基づきます）</p>
+</main>
+<p class="note">Free preview generated by Japan Launch Kit. Not an official page of Alchemy. 投資勧誘ではありません。</p>
+<footer style="text-align:center;padding:24px 16px 40px;color:#555;font-size:.9em;border-top:1px solid #e5e7eb;margin-top:24px">
+<p>Free preview by Japan Launch Kit — <a href="https://japanlaunchkit.com">japanlaunchkit.com</a></p>
+<p>Full kit (Japanese LP copy, 7 X posts, 10-question JP FAQ, branded HTML mockup, English summary): <strong>$199 one-time</strong></p>
+<p>Questions: <a href="mailto:akiko@japanlaunchkit.com">akiko@japanlaunchkit.com</a></p>
+</footer>
+</body></html>
